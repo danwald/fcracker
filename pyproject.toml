@@ -1,0 +1,51 @@
+[project]
+name = "fcracker"
+version = "0.1.0"
+description = "Run untrusted Python function calls in Firecracker microVMs"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.34.0",
+    "pydantic>=2.0",
+    "e2b==2.46.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.0",
+    "pytest>=8.0",
+    "pytest-asyncio>=0.25.0",
+    "ruff>=0.8.0",
+    "mypy>=1.13.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["fcracker"]
+
+[tool.ruff]
+line-length = 96
+target-version = "py312"
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "ASYNC"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["fcracker"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["fcracker", "tests"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+markers = ["e2e: needs the E2B Embed stack and built environments (make test-e2e)"]
+addopts = "-m 'not e2e'"

@@ -1,2 +1,9 @@
 # Local E2B SDK settings (API key) written by setup-e2b
 .e2b/
+
+# Python
+.venv/
+__pycache__/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
