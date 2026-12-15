@@ -17,7 +17,7 @@
 ## 4. API
 
 - [x] 4.1 Add `fcracker/api.py` with `POST /run` and `GET /environments`, error mapping (404, 422, 503); verify `tests/unit/test_api.py` covers every code-execution and execution-environments scenario that does not need real isolation
-- [ ] 4.2 Add `make test` and `make serve`; verify both run as documented
+- [x] 4.2 Add `make test` and `make serve`; verify both run as documented
 
 ## 5. E2B backend and environment builds
 
@@ -28,4 +28,4 @@
 
 - [x] 6.1 Add `tests/e2e` happy paths: hello world, kwargs round-trip, print capture, `numpy`/`pandas` versions equal the pins in `data`, stdlib-only code in `minimal`; verify `make test-e2e` passes
 - [x] 6.2 Add `tests/e2e` guardrails: undeclared library -> ModuleNotFoundError, exception, infinite loop -> timeout within bound, no network, no state between calls; verify `make test-e2e` passes
-- [ ] 6.3 Document environments, `build-envs`, `serve`, `test`, `test-e2e` and the `/run` contract with a curl example in `README.md`; verify the curl example works against `make serve`
+- [x] 6.3 Document environments, `build-envs`, `serve`, `test`, `test-e2e` and the `/run` contract with a curl example in `README.md`; verify the curl example works against `make serve`

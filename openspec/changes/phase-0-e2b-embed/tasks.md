@@ -16,8 +16,8 @@
 
 - [x] 3.1 Add `e2b/smoke.py` (create `base`, run `echo hello from the sandbox`, kill) and `make e2b-smoke` running it via `uv run --with e2b==2.46.0` with `.e2b/sdk.env` loaded; verify it prints the expected line and exits 0
 - [x] 3.2 Verify from the Mac that 3000-3002 answer on 127.0.0.1 and 5008 does not (`nc -z`)
-- [ ] 3.3 Re-run `make setup-e2b` then `make e2b-smoke`; verify the setup is a no-op and the smoke test still passes
-- [ ] 3.4 Document `setup-e2b`, `e2b-smoke`, `e2b-down` and the one-sandbox limit in `README.md`; verify the documented commands match the Makefile
+- [x] 3.3 Re-run `make setup-e2b` then `make e2b-smoke`; verify the setup is a no-op and the smoke test still passes
+- [x] 3.4 Document `setup-e2b`, `e2b-smoke`, `e2b-down` and the one-sandbox limit in `README.md`; verify the documented commands match the Makefile
 
 ## 4. Findings
 
