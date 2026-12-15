@@ -21,11 +21,11 @@
 
 ## 5. E2B backend and environment builds
 
-- [ ] 5.1 Add `scripts/build_envs.py` building `fcracker-<name>` templates (runner baked via run_cmd, cpu 1, 512 MiB) and `make build-envs [ENV=name]`; verify both environments build and a rebuild without changes is fast
-- [ ] 5.2 Add `fcracker/backends/e2b.py` (AsyncSandbox, no internet, command timeout + sandbox timeout, kill in finally, 503 mapping); verify mypy strict and a manual `/run` hello world through `make serve`
+- [x] 5.1 Add `scripts/build_envs.py` building `fcracker-<name>` templates (runner baked via run_cmd, cpu 1, 512 MiB) and `make build-envs [ENV=name]`; verify both environments build and a rebuild without changes is fast
+- [x] 5.2 Add `fcracker/backends/e2b.py` (AsyncSandbox, no internet, command timeout + sandbox timeout, kill in finally, 503 mapping); verify mypy strict and a manual `/run` hello world through `make serve`
 
 ## 6. End-to-end tests
 
-- [ ] 6.1 Add `tests/e2e` happy paths: hello world, kwargs round-trip, print capture, `numpy`/`pandas` versions equal the pins in `data`, stdlib-only code in `minimal`; verify `make test-e2e` passes
-- [ ] 6.2 Add `tests/e2e` guardrails: undeclared library -> ModuleNotFoundError, exception, infinite loop -> timeout within bound, no network, no state between calls; verify `make test-e2e` passes
+- [x] 6.1 Add `tests/e2e` happy paths: hello world, kwargs round-trip, print capture, `numpy`/`pandas` versions equal the pins in `data`, stdlib-only code in `minimal`; verify `make test-e2e` passes
+- [x] 6.2 Add `tests/e2e` guardrails: undeclared library -> ModuleNotFoundError, exception, infinite loop -> timeout within bound, no network, no state between calls; verify `make test-e2e` passes
 - [ ] 6.3 Document environments, `build-envs`, `serve`, `test`, `test-e2e` and the `/run` contract with a curl example in `README.md`; verify the curl example works against `make serve`
