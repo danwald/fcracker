@@ -114,7 +114,7 @@ vm_field() { limactl list "$LIMA_VM" --format "$1" 2>/dev/null; }
 in_vm() { limactl shell "$LIMA_VM" -- "$@" 2>/dev/null; }
 
 check_guest() {
-  local status vmtype cpus mem_gb conf pagesize arch
+  local status vmtype cpus mem_gb conf pagesize arch kernel
 
   if ! have limactl; then
     warn "guest checks skipped: limactl not installed" "brew install lima"
@@ -161,6 +161,20 @@ check_guest() {
 
   arch="$(in_vm uname -m)"
   if [ "$arch" = "aarch64" ]; then pass "guest arch aarch64"; else fail "guest arch is '${arch:-unknown}'"; fi
+
+  # E2B restores sandboxes with userfaultfd write-protect, which arm64 gained in Linux 6.10.
+  kernel="$(in_vm uname -r)"
+  if printf '%s\n%s\n' "6.10" "${kernel%%-*}" | sort -V -C; then
+    pass "guest kernel $kernel (>= 6.10)"
+  else
+    fail "guest kernel '${kernel:-unknown}' is older than 6.10" "use a newer Ubuntu image or install linux-generic-hwe"
+  fi
+
+  if in_vm test -c /dev/net/tun; then
+    pass "/dev/net/tun present"
+  else
+    fail "/dev/net/tun missing in guest" "load the tun module (modprobe tun)"
+  fi
 
   cpus="$(vm_field '{{.CPUs}}')"
   mem_gb=$(( $(vm_field '{{.Memory}}' || echo 0) / 1073741824 ))
