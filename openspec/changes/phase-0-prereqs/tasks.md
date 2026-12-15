@@ -9,7 +9,7 @@
 ## 2. Guest checks
 
 - [x] 2.1 Skip guest checks with a WARN and a `limactl` hint when Lima is missing or the VM does not exist or is not running; verify on this Mac (Lima not installed)
-- [ ] 2.2 Add guest checks via `limactl shell` (`vmType=vz` + nested virtualization, `/dev/kvm` rw, PAGESIZE 4096, `aarch64`, VM memory/CPU, Docker + Compose); verify each check's command manually with `bash -n` and against a running VM once one exists
+- [x] 2.2 Add guest checks via `limactl shell` (`vmType=vz` + nested virtualization, `/dev/kvm` rw, PAGESIZE 4096, `aarch64`, VM memory/CPU, Docker + Compose); verify each check's command manually with `bash -n` and against a running VM once one exists
 - [x] 2.3 Allow overriding the VM name via `LIMA_VM` (default `fcracker`); verify `LIMA_VM=nope scripts/check-prereqs.sh` reports the VM as missing
 
 ## 3. Entry point and docs

@@ -12,5 +12,5 @@
 
 ## 3. Integration check
 
-- [ ] 3.1 Run `make setup-lima` and verify `make check-prereqs` reports 0 FAIL including all guest checks; then close tasks 2.2 and 2.3 of `phase-0-prereqs`
-- [ ] 3.2 Re-run `make setup-lima` on the running VM and verify it is a no-op that still passes
+- [x] 3.1 Run `make setup-lima` and verify `make check-prereqs` reports 0 FAIL including all guest checks; then close tasks 2.2 and 2.3 of `phase-0-prereqs`
+- [x] 3.2 Re-run `make setup-lima` on the running VM and verify it is a no-op that still passes
