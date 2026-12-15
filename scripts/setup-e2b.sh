@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install or update E2B Embed inside the Lima VM at the commit in e2b/PIN, apply e2b/overrides.env,
+# Install or update E2B Embed inside the Lima VM at the commit in embed/PIN, apply embed/overrides.env,
 # bring the stack up, and write its SDK settings to .e2b/sdk.env on the Mac. Safe to re-run.
 #
 # Usage: scripts/setup-e2b.sh          (LIMA_VM=<name> for a VM other than "fcracker")
@@ -9,7 +9,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 LIMA_VM="${LIMA_VM:-fcracker}"
-PIN="$(tr -d '[:space:]' < "$ROOT/e2b/PIN")"
+PIN="$(tr -d '[:space:]' < "$ROOT/embed/PIN")"
 # shellcheck disable=SC2016 # $HOME must expand in the guest, not on the Mac
 GUEST_DIR='$HOME/e2b'
 
@@ -29,8 +29,8 @@ echo "==> fetching E2B Embed compose files at $PIN"
 guest "mkdir -p $GUEST_DIR && cd $GUEST_DIR && curl -fsSL --remote-name-all \
   'https://raw.githubusercontent.com/e2b-dev/runtime/$PIN/embed/compose/{compose.yaml,.env}'"
 
-echo "==> applying e2b/overrides.env"
-limactl copy "$ROOT/e2b/overrides.env" "$LIMA_VM:/tmp/e2b-overrides.env"
+echo "==> applying embed/overrides.env"
+limactl copy "$ROOT/embed/overrides.env" "$LIMA_VM:/tmp/e2b-overrides.env"
 # AIDEV-NOTE: drop any key we override from the fetched .env first, so ours is the only definition.
 guest "cd $GUEST_DIR && for k in \$(grep -oE '^[A-Z_][A-Z0-9_]*=' /tmp/e2b-overrides.env); do \
   sed -i \"/^\$k/d\" .env; done && cat /tmp/e2b-overrides.env >> .env"

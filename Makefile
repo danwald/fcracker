@@ -19,4 +19,4 @@ e2b-down: ## Stop the E2B Embed stack in the Lima VM (keeps its data)
 
 e2b-smoke: ## Boot one Firecracker sandbox from the Mac and run a command in it
 	@test -f .e2b/sdk.env || { echo ".e2b/sdk.env missing -> make setup-e2b" >&2; exit 1; }
-	@set -a && . ./.e2b/sdk.env && set +a && uv run --no-project --with e2b==2.46.0 python e2b/smoke.py
+	@set -a && . ./.e2b/sdk.env && set +a && uv run --no-project --with e2b==2.46.0 python embed/smoke.py
