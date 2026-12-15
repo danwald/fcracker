@@ -1,0 +1,55 @@
+# Lima VM that hosts E2B Embed / Firecracker for the Phase 0 spike.
+# Create with `make setup-lima`; check with `make check-prereqs`.
+minimumLimaVersion: 2.0.0
+
+base:
+- template:_images/ubuntu-lts
+
+vmType: vz
+# Exposes /dev/kvm in the guest; needs Apple M3+ and macOS 15+.
+nestedVirtualization: true
+
+cpus: 6
+memory: 8GiB
+disk: 60GiB
+
+# AIDEV-NOTE: guest will run untrusted code (inside Firecracker); keep host dirs and host loopback out of reach.
+mounts: []
+networkOpts:
+  hostLoopback: false
+
+containerd:
+  system: false
+  user: false
+
+provision:
+- mode: system
+  script: |
+    #!/bin/bash
+    set -eux -o pipefail
+    command -v docker >/dev/null 2>&1 && exit 0
+    export DEBIAN_FRONTEND=noninteractive
+    curl -fsSL https://get.docker.com | sh
+# Let the VM user use Docker without sudo or a re-login (same approach as Lima's docker-rootful template).
+- mode: yq
+  path: /etc/systemd/system/docker.socket.d/override.conf
+  format: ini
+  expression: .Socket.SocketUser="{{.User}}"
+# AIDEV-NOTE: /dev/kvm world-rw is acceptable only because this VM is single-purpose; revisit on shared hosts.
+- mode: system
+  script: |
+    #!/bin/bash
+    set -eux -o pipefail
+    echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666"' > /etc/udev/rules.d/99-kvm.rules
+    udevadm control --reload-rules
+    udevadm trigger --name-match=kvm || true
+
+probes:
+- script: |
+    #!/bin/bash
+    set -eux -o pipefail
+    if ! timeout 60s bash -c "until command -v docker >/dev/null 2>&1 && pgrep dockerd >/dev/null; do sleep 3; done"; then
+      echo >&2 "docker is not installed or dockerd is not running"
+      exit 1
+    fi
+  hint: See /var/log/cloud-init-output.log in the guest

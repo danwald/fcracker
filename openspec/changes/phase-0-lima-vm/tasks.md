@@ -2,7 +2,7 @@
 
 ## 1. VM definition
 
-- [ ] 1.1 Add `lima/fcracker.yaml` (ubuntu-lts base, vz, nested virt, no mounts, hostLoopback false, rootful Docker, `/dev/kvm` rw for the user); verify `limactl validate lima/fcracker.yaml` passes
+- [x] 1.1 Add `lima/fcracker.yaml` (ubuntu-lts base, vz, nested virt, no mounts, hostLoopback false, rootful Docker, `/dev/kvm` rw for the user); verify `limactl validate lima/fcracker.yaml` passes
 
 ## 2. Setup script and entry points
 
