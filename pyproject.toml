@@ -42,7 +42,7 @@ known-first-party = ["fcracker"]
 [tool.mypy]
 python_version = "3.12"
 strict = true
-files = ["fcracker", "runner", "tests"]
+files = ["fcracker", "runner", "scripts", "tests"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
