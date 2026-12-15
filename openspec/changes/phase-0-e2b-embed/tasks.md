@@ -8,8 +8,8 @@
 ## 2. Pinned install
 
 - [x] 2.1 Add `e2b/PIN` (commit `08b89af151af03fd58f215de5f776412a35684e8`), `e2b/overrides.env` (`HUGEPAGES=256`) and `.e2b/` to `.gitignore`; verify `git check-ignore .e2b/sdk.env` matches
-- [ ] 2.2 Add `scripts/setup-e2b.sh`: fetch the pinned `compose.yaml` and `.env` into guest `~/e2b`, append overrides, run `docker compose up -d --wait`, copy `sdk.env` to `.e2b/sdk.env`; verify `shellcheck` passes
-- [ ] 2.3 Add `make setup-e2b` and `make e2b-down` (`docker compose down` in the guest, keeps data); verify `make -n` shows the expected commands
+- [x] 2.2 Add `scripts/setup-e2b.sh`: fetch the pinned `compose.yaml` and `.env` into guest `~/e2b`, append overrides, run `docker compose up -d --wait`, copy `sdk.env` to `.e2b/sdk.env`; verify `shellcheck` passes
+- [x] 2.3 Add `make setup-e2b` and `make e2b-down` (`docker compose down` in the guest, keeps data); verify `make -n` shows the expected commands
 - [ ] 2.4 Run `make setup-e2b`; verify it exits 0, the stack reaches `ready`, and `docker compose logs orchestrator` shows no hugepage or memory errors
 
 ## 3. Smoke test
