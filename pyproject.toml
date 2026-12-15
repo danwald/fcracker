@@ -26,6 +26,13 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = ["fcracker"]
 
+# The service reads environment pins at startup; bundle them so an installed wheel has them.
+[tool.hatch.build.targets.wheel.force-include]
+"environments" = "fcracker/_environments"
+
+# Editable (uv sync) installs read the repo's environments/ directly; no stale copy in site-packages.
+[tool.hatch.build.targets.wheel.force-include-editable]
+
 [tool.ruff]
 line-length = 96
 target-version = "py312"

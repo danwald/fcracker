@@ -11,7 +11,12 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-ENVIRONMENTS_DIR = Path(__file__).resolve().parent.parent / "environments"
+_PACKAGE_DIR = Path(__file__).resolve().parent
+# AIDEV-NOTE: wheel bundles environments/ as fcracker/_environments (pyproject force-include);
+# a source checkout has no bundle and reads the repo's environments/ directly.
+_BUNDLED_DIR = _PACKAGE_DIR / "_environments"
+_SOURCE_DIR = _PACKAGE_DIR.parent / "environments"
+ENVIRONMENTS_DIR = _BUNDLED_DIR if _BUNDLED_DIR.is_dir() else _SOURCE_DIR
 TEMPLATE_PREFIX = "fcracker-"
 
 _NAME = re.compile(r"^[a-z0-9][a-z0-9-]*$")
