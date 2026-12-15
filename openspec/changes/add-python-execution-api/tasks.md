@@ -16,7 +16,7 @@
 
 ## 4. API
 
-- [ ] 4.1 Add `fcracker/api.py` with `POST /run` and `GET /environments`, error mapping (404, 422, 503); verify `tests/unit/test_api.py` covers every code-execution and execution-environments scenario that does not need real isolation
+- [x] 4.1 Add `fcracker/api.py` with `POST /run` and `GET /environments`, error mapping (404, 422, 503); verify `tests/unit/test_api.py` covers every code-execution and execution-environments scenario that does not need real isolation
 - [ ] 4.2 Add `make test` and `make serve`; verify both run as documented
 
 ## 5. E2B backend and environment builds
