@@ -2,7 +2,7 @@
 
 ## 1. Project scaffold
 
-- [ ] 1.1 Add `pyproject.toml` (Python 3.12+, fastapi, uvicorn, pydantic, e2b==2.46.0; dev: pytest, pytest-asyncio, httpx, ruff, mypy) and the empty `fcracker/` package; verify `uv sync` succeeds and `uv run ruff check .` and `uv run mypy` pass
+- [x] 1.1 Add `pyproject.toml` (Python 3.12+, fastapi, uvicorn, pydantic, e2b==2.46.0; dev: pytest, pytest-asyncio, httpx, ruff, mypy) and the empty `fcracker/` package; verify `uv sync` succeeds and `uv run ruff check .` and `uv run mypy` pass
 
 ## 2. Runner
 
@@ -10,7 +10,7 @@
 
 ## 3. Models, environments and backend interface
 
-- [ ] 3.1 Add `fcracker/models.py` (RunRequest with timeout_s 1-300 default 30, RunResult, RunError); verify unit tests for validation bounds and defaults
+- [x] 3.1 Add `fcracker/models.py` (RunRequest with timeout_s 1-300 default 30, RunResult, RunError); verify unit tests for validation bounds and defaults
 - [ ] 3.2 Add `fcracker/environments.py` (discover `environments/*/requirements.txt`, enforce `==` pins) and environments `minimal` and `data` (numpy, pandas pinned); verify unit tests for discovery and the unpinned-requirement rejection
 - [ ] 3.3 Add `fcracker/backends/base.py` (SandboxBackend Protocol, BackendUnavailable) and test double `tests/local_backend.py`; verify mypy strict passes
 
