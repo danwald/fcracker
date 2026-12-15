@@ -12,7 +12,7 @@ import argparse
 import base64
 import sys
 import time
-from pathlib import Path
+from importlib.resources import files
 
 from e2b import Template
 from e2b.template.logger import LogEntry
@@ -23,7 +23,8 @@ from fcracker.backends.base import RUNNER_PATH
 from fcracker.environments import Environment
 
 PYTHON_VERSION = "3.12"
-RUNNER = Path(__file__).resolve().parents[1] / "runner" / "runner.py"
+# AIDEV-NOTE: runner is package data (fcracker/runner.py): found from source and wheel installs.
+RUNNER = files("fcracker").joinpath("runner.py")
 # AIDEV-NOTE: sized for the one-sandbox hugepage pool (HUGEPAGES=384, one 512 MiB sandbox).
 CPU_COUNT = 1
 MEMORY_MB = 512

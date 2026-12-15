@@ -5,12 +5,13 @@ from __future__ import annotations
 import json
 import subprocess
 import sys
+from importlib.resources import files
 from pathlib import Path
 from typing import Any
 
 import pytest
 
-RUNNER = Path(__file__).resolve().parents[2] / "runner" / "runner.py"
+RUNNER = Path(str(files("fcracker").joinpath("runner.py")))
 
 
 def run_job(

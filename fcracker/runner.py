@@ -2,6 +2,9 @@
 
 Usage: python runner.py <job_dir>
 
+Lives in the fcracker package but is NEVER imported by the service: scripts/build_envs.py
+bakes its bytes into each template at /opt/fcracker/runner.py (backends.base.RUNNER_PATH).
+
 Reads <job_dir>/request.json ({"code", "entrypoint", "kwargs"}), writes the code to
 <job_dir>/user_code.py, calls entrypoint(**kwargs) and writes <job_dir>/result.json:
     {"status": "ok", "result": <json value>}

@@ -7,12 +7,13 @@ import json
 import sys
 import tempfile
 from dataclasses import asdict
+from importlib.resources import files
 from pathlib import Path
 
 from fcracker.backends.base import BackendUnavailable, ExecResult, Job
 from fcracker.environments import Environment
 
-RUNNER = Path(__file__).resolve().parents[1] / "runner" / "runner.py"
+RUNNER = Path(str(files("fcracker").joinpath("runner.py")))
 
 
 class LocalProcessBackend:
