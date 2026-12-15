@@ -24,7 +24,10 @@ portForwards:
 - guestPortRange: [3000, 3002]
   guestIP: 0.0.0.0
   hostIP: 127.0.0.1
+# Without guestIPMustBeZero: false this only matches 0.0.0.0 binds, and Lima's built-in fallback
+# would still forward 127.0.0.1-bound services (E2B's Postgres 5432, Redis 6379) to the Mac.
 - guestIP: 0.0.0.0
+  guestIPMustBeZero: false
   proto: any
   ignore: true
 
