@@ -29,6 +29,17 @@ if [ -z "$status" ]; then
   status="Stopped"
 fi
 
+# portForwards can change after creation (other settings need a re-create): copy them from the
+# repo config into the instance when they differ. Applying them needs a stop/start.
+want="$(limactl yq -o=json -I=0 '.portForwards // []' "$CONFIG")"
+have="$(limactl yq -o=json -I=0 '.portForwards // []' "${LIMA_HOME:-$HOME/.lima}/$LIMA_VM/lima.yaml")"
+if [ "$want" != "$have" ]; then
+  echo "==> updating portForwards of '$LIMA_VM' (restarts the VM)"
+  [ "$status" = "Running" ] && limactl stop "$LIMA_VM"
+  limactl edit --tty=false --set ".portForwards = $want" "$LIMA_VM"
+  status="Stopped"
+fi
+
 if [ "$status" != "Running" ]; then
   echo "==> starting Lima VM '$LIMA_VM'"
   limactl start --tty=false "$LIMA_VM"

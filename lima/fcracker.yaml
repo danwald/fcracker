@@ -18,6 +18,16 @@ mounts: []
 networkOpts:
   hostLoopback: false
 
+# Only E2B's client ports reach the Mac (127.0.0.1): api 3000, dashboard 3001, sandbox proxy 3002.
+# AIDEV-NOTE: 5008 is E2B's unauthenticated orchestrator API; never forward it. Synced by setup-lima.sh.
+portForwards:
+- guestPortRange: [3000, 3002]
+  guestIP: 0.0.0.0
+  hostIP: 127.0.0.1
+- guestIP: 0.0.0.0
+  proto: any
+  ignore: true
+
 containerd:
   system: false
   user: false

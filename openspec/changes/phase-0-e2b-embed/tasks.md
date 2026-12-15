@@ -3,7 +3,7 @@
 ## 1. Guest prerequisites
 
 - [x] 1.1 Add guest checks for kernel >= 6.10 and `/dev/net/tun` to `scripts/check-prereqs.sh`; verify `shellcheck` passes and `make check-prereqs` shows both as PASS
-- [ ] 1.2 Add `portForwards` to `lima/fcracker.yaml` (allow 3000-3002, ignore the rest); verify `limactl validate` passes, then restart the VM and verify `make check-prereqs` still reports 0 FAIL
+- [x] 1.2 Add `portForwards` to `lima/fcracker.yaml` (allow 3000-3002, ignore the rest); verify `limactl validate` passes, then restart the VM and verify `make check-prereqs` still reports 0 FAIL
 
 ## 2. Pinned install
 
