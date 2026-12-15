@@ -11,7 +11,7 @@
 ## 3. Models, environments and backend interface
 
 - [x] 3.1 Add `fcracker/models.py` (RunRequest with timeout_s 1-300 default 30, RunResult, RunError); verify unit tests for validation bounds and defaults
-- [ ] 3.2 Add `fcracker/environments.py` (discover `environments/*/requirements.txt`, enforce `==` pins) and environments `minimal` and `data` (numpy, pandas pinned); verify unit tests for discovery and the unpinned-requirement rejection
+- [x] 3.2 Add `fcracker/environments.py` (discover `environments/*/requirements.txt`, enforce `==` pins) and environments `minimal` and `data` (numpy, pandas pinned); verify unit tests for discovery and the unpinned-requirement rejection
 - [ ] 3.3 Add `fcracker/backends/base.py` (SandboxBackend Protocol, BackendUnavailable) and test double `tests/local_backend.py`; verify mypy strict passes
 
 ## 4. API
