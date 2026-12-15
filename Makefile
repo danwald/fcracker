@@ -1,4 +1,4 @@
-.PHONY: check-prereqs setup-lima destroy-lima setup-e2b e2b-down
+.PHONY: check-prereqs setup-lima destroy-lima setup-e2b e2b-down e2b-smoke
 
 LIMA_VM ?= fcracker
 
@@ -16,3 +16,7 @@ setup-e2b: ## Install/update E2B Embed (pinned) in the Lima VM and bring it up
 
 e2b-down: ## Stop the E2B Embed stack in the Lima VM (keeps its data)
 	@LIMA_VM=$(LIMA_VM) scripts/setup-e2b.sh down
+
+e2b-smoke: ## Boot one Firecracker sandbox from the Mac and run a command in it
+	@test -f .e2b/sdk.env || { echo ".e2b/sdk.env missing -> make setup-e2b" >&2; exit 1; }
+	@set -a && . ./.e2b/sdk.env && set +a && uv run --no-project --with e2b==2.46.0 python e2b/smoke.py
