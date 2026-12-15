@@ -21,7 +21,5 @@ finally:
 
 out = result.stdout.strip()
 print(out)
-print(
-    f"sandbox {sbx.sandbox_id}: created in {created * 1000:.0f} ms, guest kernel {kernel}"
-)
+print(f"sandbox {sbx.sandbox_id}: created in {created * 1000:.0f} ms, guest kernel {kernel}")
 sys.exit(0 if out == EXPECTED else 1)
