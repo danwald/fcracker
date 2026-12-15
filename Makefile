@@ -1,4 +1,4 @@
-.PHONY: check-prereqs setup-lima destroy-lima setup-e2b e2b-down e2b-smoke
+.PHONY: check-prereqs setup-lima destroy-lima setup-e2b e2b-down e2b-smoke build-envs serve test test-e2e
 
 LIMA_VM ?= fcracker
 
@@ -20,3 +20,22 @@ e2b-down: ## Stop the E2B Embed stack in the Lima VM (keeps its data)
 e2b-smoke: ## Boot one Firecracker sandbox from the Mac and run a command in it
 	@test -f .e2b/sdk.env || { echo ".e2b/sdk.env missing -> make setup-e2b" >&2; exit 1; }
 	@set -a && . ./.e2b/sdk.env && set +a && uv run --no-project --with e2b==2.46.0 python embed/smoke.py
+
+# Loads the local E2B connection settings written by setup-e2b into the recipe's environment.
+WITH_E2B = test -f .e2b/sdk.env || { echo ".e2b/sdk.env missing -> make setup-e2b" >&2; exit 1; }; \
+	set -a && . ./.e2b/sdk.env && set +a &&
+
+build-envs: ## Build environments/* into E2B templates (ENV=name for one)
+	@$(WITH_E2B) uv run python scripts/build_envs.py $(ENV)
+
+serve: ## Run the API on http://127.0.0.1:8000 against E2B Embed
+	@$(WITH_E2B) uv run uvicorn fcracker.main:app --host 127.0.0.1 --port 8000
+
+test: ## Lint, typecheck and run unit tests (no VM needed)
+	uv run ruff check .
+	uv run ruff format --check .
+	uv run mypy
+	uv run pytest
+
+test-e2e: ## Run end-to-end tests against E2B Embed (needs setup-e2b and build-envs)
+	@$(WITH_E2B) uv run pytest -m e2e -v
