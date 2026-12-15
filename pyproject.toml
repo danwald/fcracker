@@ -42,10 +42,11 @@ known-first-party = ["fcracker"]
 [tool.mypy]
 python_version = "3.12"
 strict = true
-files = ["fcracker", "tests"]
+files = ["fcracker", "runner", "tests"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests"]
 markers = ["e2e: needs the E2B Embed stack and built environments (make test-e2e)"]
 addopts = "-m 'not e2e'"

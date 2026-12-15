@@ -6,7 +6,7 @@
 
 ## 2. Runner
 
-- [ ] 2.1 Add `runner/runner.py` (stdlib-only: load code, call entrypoint with kwargs, write result.json with ok/error incl. EntrypointNotFound and ResultNotSerializable); verify `tests/unit/test_runner.py` covers hello world, kwargs, print capture, exception, missing entrypoint, unserializable result
+- [x] 2.1 Add `runner/runner.py` (stdlib-only: load code, call entrypoint with kwargs, write result.json with ok/error incl. EntrypointNotFound and ResultNotSerializable); verify `tests/unit/test_runner.py` covers hello world, kwargs, print capture, exception, missing entrypoint, unserializable result
 
 ## 3. Models, environments and backend interface
 
