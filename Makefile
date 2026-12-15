@@ -1,4 +1,4 @@
-.PHONY: check-prereqs setup-lima destroy-lima setup-e2b e2b-down e2b-smoke build-envs serve test test-e2e
+.PHONY: check-prereqs setup-lima destroy-lima setup-e2b e2b-down e2b-smoke build-envs serve test test-e2e build
 
 LIMA_VM ?= fcracker
 
@@ -39,3 +39,8 @@ test: ## Lint, typecheck and run unit tests (no VM needed)
 
 test-e2e: ## Run end-to-end tests against E2B Embed (needs setup-e2b and build-envs)
 	@$(WITH_E2B) uv run pytest -m e2e -v
+
+build: ## Build the sdist and wheel into dist/ and validate them (never uploads)
+	rm -rf dist
+	uv build
+	uvx twine check --strict dist/*

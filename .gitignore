@@ -7,3 +7,6 @@ __pycache__/
 .mypy_cache/
 .pytest_cache/
 .ruff_cache/
+
+# Built sdist/wheel (make build); never committed or uploaded from here
+dist/

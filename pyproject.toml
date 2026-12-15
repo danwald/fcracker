@@ -2,7 +2,24 @@
 name = "fcracker"
 version = "0.1.0"
 description = "Run untrusted Python function calls in Firecracker microVMs"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "danny crasto" }]
 requires-python = ">=3.12"
+keywords = ["firecracker", "microvm", "sandbox", "e2b", "fastapi", "code-execution", "untrusted-code"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Framework :: FastAPI",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: Software Development :: Interpreters",
+    "Typing :: Typed",
+]
 dependencies = [
     "fastapi>=0.115.0",
     "uvicorn[standard]>=0.34.0",
@@ -20,8 +37,13 @@ dev = [
 ]
 
 [build-system]
-requires = ["hatchling"]
+# 1.27+ understands the PEP 639 license / license-files fields above.
+requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
+
+# AIDEV-NOTE: sdist is an allow-list; lima/, embed/, scripts/, openspec/, .e2b/ stay repo-only.
+[tool.hatch.build.targets.sdist]
+include = ["fcracker", "environments", "tests", "README.md", "LICENSE"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["fcracker"]
