@@ -6,9 +6,9 @@
 
 ## 2. Setup script and entry points
 
-- [ ] 2.1 Add `scripts/setup-lima.sh` (create if missing, start if stopped, no-op if running, then run `check-prereqs.sh`); verify `shellcheck` passes
-- [ ] 2.2 Add `make setup-lima` and a confirming `make destroy-lima`; verify `make -n` shows the expected commands
-- [ ] 2.3 Document both targets in `README.md`; verify the documented commands match the Makefile
+- [x] 2.1 Add `scripts/setup-lima.sh` (create if missing, start if stopped, no-op if running, then run `check-prereqs.sh`); verify `shellcheck` passes
+- [x] 2.2 Add `make setup-lima` and a confirming `make destroy-lima`; verify `make -n` shows the expected commands
+- [x] 2.3 Document both targets in `README.md`; verify the documented commands match the Makefile
 
 ## 3. Integration check
 
