@@ -1,4 +1,4 @@
-.PHONY: check-prereqs setup-lima destroy-lima setup-e2b e2b-down e2b-smoke build-envs serve test test-e2e build
+.PHONY: check-prereqs setup-lima destroy-lima setup-e2b e2b-down e2b-smoke build-envs serve test test-e2e build lock-envs
 
 LIMA_VM ?= fcracker
 
@@ -44,3 +44,7 @@ build: ## Build the sdist and wheel into dist/ and validate them (never uploads)
 	rm -rf dist
 	uv build
 	uvx twine check --strict dist/*
+
+lock-envs: ## Re-lock environments/* with uv (ENV=name for one; UPGRADE=1 for newer minor/patch versions)
+	@for d in $(if $(ENV),environments/$(ENV),environments/*); do \
+		echo "==> uv lock $$d"; uv lock $(if $(UPGRADE),--upgrade) --project $$d || exit 1; done

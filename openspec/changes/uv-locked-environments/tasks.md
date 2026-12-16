@@ -7,7 +7,7 @@
 
 ## 2. Locking and building
 
-- [ ] 2.1 Add `make lock-envs [ENV=name] [UPGRADE=1]` and a lock-freshness check in `make test`; verify `make test` fails after editing a dependency without relocking and passes after `make lock-envs`
+- [x] 2.1 Add `make lock-envs [ENV=name] [UPGRADE=1]` and a lock-freshness check in `make test`; verify `make test` fails after editing a dependency without relocking and passes after `make lock-envs`
 - [ ] 2.2 Change `scripts/build_envs.py` to check the lock, export the hashed requirements and install them with uv in the template (uv removed afterwards); verify `make build-envs` rebuilds both templates
 
 ## 3. Verification and docs
