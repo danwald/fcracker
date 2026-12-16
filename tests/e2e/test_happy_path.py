@@ -71,3 +71,19 @@ async def test_data_libraries_compute(run: RunFn) -> None:
     rows = [{"k": "a", "v": 1}, {"k": "b", "v": 2}, {"k": "a", "v": 3}]
     body = await run(code, environment="data", kwargs={"rows": rows})
     assert body["result"] == {"a": 4, "b": 2}, body
+
+
+async def test_data_scikit_learn_trains_model(run: RunFn) -> None:
+    code = (
+        "from sklearn.datasets import load_iris\n"
+        "from sklearn.linear_model import LogisticRegression\n"
+        "from sklearn.model_selection import train_test_split\n"
+        "def main(seed):\n"
+        "    X, y = load_iris(return_X_y=True)\n"
+        "    Xtr, Xte, ytr, yte = train_test_split(X, y, random_state=seed, stratify=y)\n"
+        "    model = LogisticRegression(max_iter=500).fit(Xtr, ytr)\n"
+        "    return {'accuracy': round(model.score(Xte, yte), 3), 'n_test': len(yte)}\n"
+    )
+    body = await run(code, environment="data", kwargs={"seed": 0}, timeout_s=60)
+    assert body["status"] == "ok", body
+    assert body["result"]["n_test"] == 38 and body["result"]["accuracy"] >= 0.9, body

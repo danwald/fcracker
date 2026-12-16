@@ -30,10 +30,10 @@ def make_env(
 def test_repo_environments_load_locked_versions() -> None:
     envs = discover()
     assert envs["minimal"].packages == {}
-    assert set(envs["data"].packages) == {"numpy", "pandas"}
+    assert set(envs["data"].packages) == {"numpy", "pandas", "scikit-learn"}
     assert envs["data"].packages["numpy"].startswith("2.")
     assert envs["data"].template == "fcracker-data"
-    assert envs["data"].dependencies == ("numpy~=2.5", "pandas~=3.1")
+    assert envs["data"].dependencies == ("numpy~=2.5", "pandas~=3.1", "scikit-learn~=1.10")
 
 
 @pytest.mark.parametrize(
