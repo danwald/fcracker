@@ -1,0 +1,9 @@
+# Standard library only: no extra packages.
+[project]
+name = "fcracker-env-minimal"
+version = "0.0.0"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[tool.uv]
+package = false

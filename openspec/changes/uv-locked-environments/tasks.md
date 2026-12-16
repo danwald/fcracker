@@ -2,8 +2,8 @@
 
 ## 1. Environment model
 
-- [ ] 1.1 Rewrite `fcracker/environments.py` to load `pyproject.toml` (major-bound rule, URL and requires-python checks) and read locked direct-dependency versions from `uv.lock`; add `packaging` to dependencies; verify unit tests cover accepted forms (`~=X.Y`, `~=X.Y.Z`, `==`, `>=X.Y,<X+1`), rejected forms (`>=X.Y`, `<X`, `>=X.Y,<X+2`, URL), missing lock, and version reading
-- [ ] 1.2 Convert `environments/minimal` and `environments/data` to `pyproject.toml` (`numpy~=2.5`, `pandas~=3.1`) with committed `uv.lock`, removing `requirements.txt`; verify `uv lock --check` passes for both and `GET /environments` unit test shows locked versions
+- [x] 1.1 Rewrite `fcracker/environments.py` to load `pyproject.toml` (major-bound rule, URL and requires-python checks) and read locked direct-dependency versions from `uv.lock`; add `packaging` to dependencies; verify unit tests cover accepted forms (`~=X.Y`, `~=X.Y.Z`, `==`, `>=X.Y,<X+1`), rejected forms (`>=X.Y`, `<X`, `>=X.Y,<X+2`, URL), missing lock, and version reading
+- [x] 1.2 Convert `environments/minimal` and `environments/data` to `pyproject.toml` (`numpy~=2.5`, `pandas~=3.1`) with committed `uv.lock`, removing `requirements.txt`; verify `uv lock --check` passes for both and `GET /environments` unit test shows locked versions
 
 ## 2. Locking and building
 
