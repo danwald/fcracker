@@ -57,7 +57,7 @@ class E2BBackend:
 
             try:
                 raw = await sbx.files.read(f"{JOB_DIR}/result.json")
-            except (FileNotFoundException, NotFoundException):
+            except FileNotFoundException, NotFoundException:
                 return ExecResult(outcome=None, stdout=stdout, stderr=stderr)
             return ExecResult(outcome=json.loads(raw), stdout=stdout, stderr=stderr)
         finally:

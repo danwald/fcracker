@@ -7,5 +7,5 @@
 
 ## 2. Service
 
-- [ ] 2.1 Move the package to Python 3.15 (`requires-python`, classifiers, ruff target, mypy version, `.python-version`, `uv.lock`); verify `make test` and `make build` pass on 3.15
-- [ ] 2.2 Update README Python references; verify no 3.12 references remain outside archives and locks
+- [x] 2.1 Move the package to Python 3.15 (`requires-python`, classifiers, ruff target, mypy version, `.python-version`, `uv.lock`); verify `make test` and `make build` pass on 3.15
+- [x] 2.2 Update README Python references; verify no 3.12 references remain outside archives and locks

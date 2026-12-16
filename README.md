@@ -116,7 +116,7 @@ removed). Nothing is installed per call.
 
 Direct dependencies may only take minor and patch updates: each needs a lower bound and must exclude the
 next major version. Accepted: `~=X.Y`, `~=X.Y.Z`, `==X.Y.Z`, `>=X.Y,<X+1`. Rejected: `>=X.Y` (no upper
-bound), `>=X.Y,<X+2`, `<X` (no lower bound), URLs. `requires-python` must allow 3.12.
+bound), `>=X.Y,<X+2`, `<X` (no lower bound), URLs. `requires-python` must allow 3.15.
 
 To add or change one:
 

@@ -6,7 +6,7 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "danny crasto" }]
-requires-python = ">=3.12"
+requires-python = ">=3.15"
 keywords = ["firecracker", "microvm", "sandbox", "e2b", "fastapi", "code-execution", "untrusted-code"]
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -15,7 +15,7 @@ classifiers = [
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.15",
     "Topic :: Security",
     "Topic :: Software Development :: Interpreters",
     "Typing :: Typed",
@@ -58,7 +58,7 @@ packages = ["fcracker"]
 
 [tool.ruff]
 line-length = 96
-target-version = "py312"
+target-version = "py315"
 
 [tool.ruff.format]
 quote-style = "double"
@@ -70,7 +70,7 @@ select = ["E", "F", "I", "UP", "B", "SIM", "ASYNC"]
 known-first-party = ["fcracker"]
 
 [tool.mypy]
-python_version = "3.12"
+python_version = "3.15"
 strict = true
 files = ["fcracker", "scripts", "tests"]
 
