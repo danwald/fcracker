@@ -48,10 +48,6 @@ class Environment:
     def template(self) -> str:
         return f"{TEMPLATE_PREFIX}{self.name}"
 
-    @property
-    def pins(self) -> list[str]:
-        return [f"{pkg}=={ver}" for pkg, ver in self.packages.items()]
-
 
 def check_dependency(spec: str, source: str = "pyproject.toml") -> Requirement:
     """Accept only ranges with a lower bound that exclude the next major version."""

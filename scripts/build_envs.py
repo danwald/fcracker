@@ -2,14 +2,17 @@
 
 Usage: uv run python scripts/build_envs.py [NAME ...]     (default: every environment)
 
-Each template is a Python image with the environment's pinned libraries and the runner baked in.
-E2B caches layers, so rebuilding an unchanged environment is quick.
+Each template is a Python image with exactly the packages in the environment's uv.lock
+(installed hash-checked with uv, which is removed afterwards) and the runner baked in. A stale
+lock stops the build. E2B caches layers, so rebuilding an unchanged environment is quick.
 """
 
 from __future__ import annotations
 
 import argparse
 import base64
+import re
+import subprocess
 import sys
 import time
 from importlib.resources import files
@@ -20,14 +23,61 @@ from e2b.template.main import TemplateBuilder
 
 from fcracker import environments
 from fcracker.backends.base import RUNNER_PATH
-from fcracker.environments import Environment
+from fcracker.environments import PYTHON_VERSION, Environment
 
-PYTHON_VERSION = "3.12"
 # AIDEV-NOTE: runner is package data (fcracker/runner.py): found from source and wheel installs.
 RUNNER = files("fcracker").joinpath("runner.py")
 # AIDEV-NOTE: sized for the one-sandbox hugepage pool (HUGEPAGES=384, one 512 MiB sandbox).
 CPU_COUNT = 1
 MEMORY_MB = 512
+
+
+def _uv(*args: str) -> str:
+    proc = subprocess.run(["uv", *args], capture_output=True, text=True)
+    if proc.returncode != 0:
+        raise SystemExit(f"uv {' '.join(args)} failed:\n{proc.stderr}")
+    return proc.stdout
+
+
+def locked_requirements(env: Environment) -> str:
+    """The environment's full locked set as hashed requirements; fails if the lock is stale."""
+    project = str(env.directory)
+    try:
+        _uv("lock", "--check", "--project", project)
+    except SystemExit as exc:
+        raise SystemExit(
+            f"{env.name}: uv.lock is stale; run `make lock-envs ENV={env.name}`\n{exc}"
+        ) from None
+    return _uv(
+        "export",
+        "--frozen",
+        "--project",
+        project,
+        "--format",
+        "requirements-txt",
+        "--no-header",
+        "--no-emit-project",
+    )
+
+
+def host_uv_version() -> str:
+    match = re.search(r"\d+\.\d+\.\d+", _uv("--version"))
+    if not match:
+        raise SystemExit("could not read the uv version")
+    return match.group(0)
+
+
+def install_locked_cmd(requirements: str, uv_version: str) -> str:
+    # AIDEV-NOTE: --require-hashes + --no-deps installs exactly the lock; uv is removed so the
+    # sandbox keeps no extra installer. Files go base64-encoded since copy() needs port 5008.
+    encoded = base64.b64encode(requirements.encode()).decode()
+    reqs = "/tmp/fcracker-requirements.txt"
+    return (
+        f"python -m pip install --no-cache-dir uv=={uv_version} "
+        f"&& echo {encoded} | base64 -d > {reqs} "
+        f"&& uv pip install --system --no-cache --require-hashes --no-deps -r {reqs} "
+        f"&& rm {reqs} && python -m pip uninstall -y uv"
+    )
 
 
 def install_runner_cmd() -> str:
@@ -41,18 +91,20 @@ def install_runner_cmd() -> str:
     )
 
 
-def template_for(env: Environment) -> TemplateBuilder:
+def template_for(env: Environment, requirements: str, uv_version: str) -> TemplateBuilder:
     tpl = Template().from_python_image(PYTHON_VERSION)
-    if env.pins:
-        tpl = tpl.pip_install(env.pins)
+    if requirements.strip():
+        tpl = tpl.run_cmd(install_locked_cmd(requirements, uv_version), user="root")
     return tpl.run_cmd(install_runner_cmd(), user="root")
 
 
-def build(env: Environment) -> None:
-    print(f"==> building {env.template} ({', '.join(env.pins) or 'stdlib only'})")
+def build(env: Environment, uv_version: str) -> None:
+    requirements = locked_requirements(env)
+    locked = ", ".join(f"{k}=={v}" for k, v in env.packages.items()) or "stdlib only"
+    print(f"==> building {env.template} ({locked})")
     start = time.perf_counter()
     Template.build(
-        template_for(env),
+        template_for(env, requirements, uv_version),
         env.template,
         cpu_count=CPU_COUNT,
         memory_mb=MEMORY_MB,
@@ -75,8 +127,9 @@ def main(argv: list[str]) -> int:
     if unknown:
         print(f"unknown environment(s): {', '.join(unknown)}; have {', '.join(envs)}")
         return 2
+    uv_version = host_uv_version()
     for name in args.names or list(envs):
-        build(envs[name])
+        build(envs[name], uv_version)
     return 0
 
 
