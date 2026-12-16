@@ -71,12 +71,15 @@ def install_locked_cmd(requirements: str, uv_version: str) -> str:
     # AIDEV-NOTE: --require-hashes + --no-deps installs exactly the lock; uv is removed so the
     # sandbox keeps no extra installer. Files go base64-encoded since copy() needs port 5008.
     encoded = base64.b64encode(requirements.encode()).decode()
-    reqs = "/tmp/fcracker-requirements.txt"
+    # /tmp is a ~240 MB tmpfs in E2B sandboxes; large wheels (scipy) must unpack on disk.
+    work = "/var/tmp/fcracker-install"
+    reqs = f"{work}/requirements.txt"
     return (
-        f"python -m pip install --no-cache-dir uv=={uv_version} "
+        f"mkdir -p {work} && export TMPDIR={work} "
+        f"&& python -m pip install --no-cache-dir uv=={uv_version} "
         f"&& echo {encoded} | base64 -d > {reqs} "
         f"&& uv pip install --system --no-cache --require-hashes --no-deps -r {reqs} "
-        f"&& rm {reqs} && python -m pip uninstall -y uv"
+        f"&& python -m pip uninstall -y uv && rm -rf {work}"
     )
 
 
