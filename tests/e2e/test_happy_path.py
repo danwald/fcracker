@@ -36,6 +36,14 @@ async def test_runs_in_firecracker_guest_kernel(run: RunFn) -> None:
     assert body["status"] == "ok" and body["result"].startswith("6.1."), body
 
 
+async def test_sandbox_python_version(run: RunFn) -> None:
+    code = "import sys\ndef main():\n    return list(sys.version_info[:2])\n"
+    expected = [int(x) for x in environments.PYTHON_VERSION.split(".")]
+    for env in ("minimal", "data"):
+        body = await run(code, environment=env)
+        assert body["result"] == expected, (env, body)
+
+
 async def test_minimal_stdlib(run: RunFn) -> None:
     code = (
         "import json, statistics\n"

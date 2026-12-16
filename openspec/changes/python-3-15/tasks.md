@@ -3,7 +3,7 @@
 ## 1. Sandboxes
 
 - [x] 1.1 Set `PYTHON_VERSION = "3.15"`, move both environments to `requires-python = ">=3.15,<3.16"`, re-lock, and update unit tests; verify `make test` passes and both locks resolve 3.15 wheels
-- [ ] 1.2 Rebuild both templates and add an e2e check that the sandbox runs Python 3.15; verify `make build-envs` and `make test-e2e` pass
+- [x] 1.2 Rebuild both templates and add an e2e check that the sandbox runs Python 3.15; verify `make build-envs` and `make test-e2e` pass
 
 ## 2. Service
 
