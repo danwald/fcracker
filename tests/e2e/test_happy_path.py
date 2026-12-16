@@ -2,10 +2,16 @@
 
 from __future__ import annotations
 
+import tomllib
+
 from fcracker import environments
 from tests.e2e.conftest import RunFn
 
-DATA_PINS = environments.discover()["data"].packages
+
+def locked(env: str) -> dict[str, str]:
+    """Every package version in the environment's uv.lock, transitive ones included."""
+    lock = tomllib.loads((environments.ENVIRONMENTS_DIR / env / "uv.lock").read_text())
+    return {p["name"]: p["version"] for p in lock["package"] if "registry" in p["source"]}
 
 
 async def test_hello_world(run: RunFn) -> None:
@@ -40,14 +46,19 @@ async def test_minimal_stdlib(run: RunFn) -> None:
     assert body["result"] == {"mean": 2.5}, body
 
 
-async def test_data_libraries_match_pins(run: RunFn) -> None:
+async def test_data_packages_match_lock(run: RunFn) -> None:
+    # Transitive dependencies (python-dateutil, tzdata, ...) must match the lock too.
     code = (
-        "import numpy, pandas\n"
+        "from importlib.metadata import distributions\n"
         "def main():\n"
-        "    return {'numpy': numpy.__version__, 'pandas': pandas.__version__}\n"
+        "    return {d.metadata['Name'].lower(): d.version for d in distributions()}\n"
     )
     body = await run(code, environment="data")
-    assert body["result"] == {"numpy": DATA_PINS["numpy"], "pandas": DATA_PINS["pandas"]}, body
+    assert body["status"] == "ok", body
+    installed = body["result"]
+    for name, version in locked("data").items():
+        assert installed.get(name) == version, (name, version, installed.get(name))
+    assert "uv" not in installed, "uv must be removed from the template after installing"
 
 
 async def test_data_libraries_compute(run: RunFn) -> None:
