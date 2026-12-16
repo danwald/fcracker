@@ -10,3 +10,6 @@ __pycache__/
 
 # Built sdist/wheel (make build); never committed or uploaded from here
 dist/
+
+# Claude Code local settings and worktrees
+.claude/
