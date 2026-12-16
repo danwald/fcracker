@@ -31,7 +31,7 @@ Lima VM "fcracker"  (vz, nested virtualization, 6 vCPU / 8 GiB / 60 GiB, no host
 | Free disk | fails below 20 GB, warns below 40 GB |
 | [Homebrew](https://brew.sh) and Lima 2.0+ | `brew install lima`; `lima/fcracker.yaml` sets `minimumLimaVersion: 2.0.0` |
 | [uv](https://docs.astral.sh/uv/) | runs Python, tests and builds |
-| Docker on the Mac | `check-prereqs` fails without a reachable daemon; no other target uses host Docker |
+| Docker on Mac | optional; `check-prereqs` only warns without it. No target uses host Docker |
 | Internet access | first setup pulls Ubuntu, Docker, E2B Embed images and PyPI packages |
 
 The Lima VM installs its own Docker; E2B Embed runs there, not on the Mac.

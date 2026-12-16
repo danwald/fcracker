@@ -89,11 +89,12 @@ check_disk() {
   fi
 }
 
+# Host Docker is optional: E2B Embed runs on the Docker inside the Lima VM (checked under [guest]).
 check_docker() {
   if ! have docker; then
-    fail "docker CLI not found" "install Docker Desktop (or another Docker engine)"
+    warn "docker CLI not found on the Mac (optional; nothing here needs host Docker)"
   elif ! docker info >/dev/null 2>&1; then
-    fail "docker CLI found but daemon not reachable" "start Docker Desktop"
+    warn "docker CLI found but daemon not reachable (optional; nothing here needs host Docker)"
   else
     pass "docker $(docker version --format '{{.Server.Version}}' 2>/dev/null) (daemon reachable)"
   fi
