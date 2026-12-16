@@ -18,7 +18,7 @@ def make_env(
     dep_list = ", ".join(f'"{d}"' for d in deps)
     (env / "pyproject.toml").write_text(
         f'[project]\nname = "fcracker-env-{name}"\nversion = "0.0.0"\n'
-        f'requires-python = ">=3.12,<3.13"\ndependencies = [{dep_list}]\n'
+        f'requires-python = ">=3.15,<3.16"\ndependencies = [{dep_list}]\n'
     )
     packages = "".join(
         f'[[package]]\nname = "{n}"\nversion = "{v}"\n\n' for n, v in (locked or {}).items()
@@ -79,7 +79,7 @@ def test_missing_lock(tmp_path: Path) -> None:
 
 def test_requires_python_must_allow_template_python(tmp_path: Path) -> None:
     env = make_env(tmp_path, "e", [])
-    text = (env / "pyproject.toml").read_text().replace(">=3.12,<3.13", ">=3.13")
+    text = (env / "pyproject.toml").read_text().replace(">=3.15,<3.16", ">=3.16")
     (env / "pyproject.toml").write_text(text)
     with pytest.raises(InvalidEnvironment, match="requires-python"):
         discover(tmp_path)

@@ -27,7 +27,7 @@ _SOURCE_DIR = _PACKAGE_DIR.parent / "environments"
 ENVIRONMENTS_DIR = _BUNDLED_DIR if _BUNDLED_DIR.is_dir() else _SOURCE_DIR
 TEMPLATE_PREFIX = "fcracker-"
 # Every template runs this Python; an environment's requires-python must allow it.
-PYTHON_VERSION = "3.12"
+PYTHON_VERSION = "3.15"
 
 _NAME = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 _LOWER_BOUND_OPS = ("==", "~=", ">=")
