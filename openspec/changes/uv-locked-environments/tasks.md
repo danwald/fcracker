@@ -13,4 +13,4 @@
 ## 3. Verification and docs
 
 - [x] 3.1 Update the e2e pinned-version test to read versions from `uv.lock` and add a check that `uv` is absent in the sandbox; verify `make test-e2e` passes
-- [ ] 3.2 Update the README Environments section and the wheel contents (pyproject.toml + uv.lock bundled); verify `make build` passes and the wheel lists both files per environment
+- [x] 3.2 Update the README Environments section and the wheel contents (pyproject.toml + uv.lock bundled); verify `make build` passes and the wheel lists both files per environment

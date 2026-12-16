@@ -104,25 +104,34 @@ The API has no caller authentication. Keep it on 127.0.0.1.
 
 ## Environments
 
-An environment is a directory `environments/<name>/` holding a `requirements.txt` of exact pins. Its
-libraries are baked into the E2B template `fcracker-<name>` at build time; nothing is installed per call.
+An environment is a uv project in `environments/<name>/`: a `pyproject.toml` declaring its libraries and
+a committed `uv.lock` that pins every package, transitive ones included, with hashes. The template
+`fcracker-<name>` gets exactly the locked set, installed hash-checked with uv at build time (uv is then
+removed). Nothing is installed per call.
 
-| Environment | Packages |
-| --- | --- |
-| `minimal` | standard library only |
-| `data` | `numpy`, `pandas` (see `environments/data/requirements.txt`) |
+| Environment | Declared | Locked |
+| --- | --- | --- |
+| `minimal` | nothing (standard library only) | - |
+| `data` | `numpy~=2.5`, `pandas~=3.1`, `scikit-learn~=1.10` | see `environments/data/uv.lock` |
+
+Direct dependencies may only take minor and patch updates: each needs a lower bound and must exclude the
+next major version. Accepted: `~=X.Y`, `~=X.Y.Z`, `==X.Y.Z`, `>=X.Y,<X+1`. Rejected: `>=X.Y` (no upper
+bound), `>=X.Y,<X+2`, `<X` (no lower bound), URLs. `requires-python` must allow 3.12.
 
 To add or change one:
 
-1. Create or edit `environments/<name>/requirements.txt`. The name must match `^[a-z0-9][a-z0-9-]*$`.
-   Every line must be `package==version` (extras allowed: `package[extra]==version`); ranges, `-r` and URLs
-   are rejected.
-2. Rebuild its template: `make build-envs ENV=<name>`. Without `ENV` every environment is rebuilt; E2B
-   caches layers, so unchanged ones are quick.
-3. Restart `make serve`. The service reads `environments/` once at startup.
+1. Create or edit `environments/<name>/pyproject.toml` (copy `environments/data/pyproject.toml`; keep
+   `[tool.uv] package = false`). The name must match `^[a-z0-9][a-z0-9-]*$`.
+2. Lock it: `make lock-envs ENV=<name>`. Commit `uv.lock`. `make test` fails while a lock is stale.
+3. Build its template: `make build-envs ENV=<name>`. The build refuses a stale lock.
+4. Restart `make serve`. The service reads `environments/` once at startup.
+
+To pick up newer minor or patch releases within the declared ranges: `make lock-envs UPGRADE=1`
+(optionally with `ENV=<name>`), review the `uv.lock` diff, then `make build-envs`.
 
 Templates are built with 1 vCPU and 512 MiB to fit the one-sandbox pool (see [Limits](#limits)). Build
-with nothing else running in E2B.
+with nothing else running in E2B. Inside a sandbox `/tmp` is a ~240 MB in-memory tmpfs; the root disk
+has about 10 GB.
 
 ## Security notes
 
@@ -161,7 +170,7 @@ with nothing else running in E2B.
 | --- | --- |
 | `fcracker/` | the service: `models`, `environments`, `service`, `api`, `backends/` (protocol + E2B), `main` (ASGI app) |
 | `fcracker/runner.py` | stdlib-only script baked into every template at `/opt/fcracker/runner.py`; never imported by the service |
-| `environments/` | environment pins |
+| `environments/` | environment uv projects (`pyproject.toml` + `uv.lock`) |
 | `scripts/` | prerequisite check, Lima and E2B setup, `build_envs.py` |
 | `lima/`, `embed/` | Lima VM definition; E2B Embed pin, `.env` overrides and smoke test |
 | `tests/unit/`, `tests/e2e/` | unit tests (no VM; the runner runs in a local subprocess) and e2e tests (marker `e2e`) |
@@ -178,8 +187,9 @@ make build           # uv build into dist/, then twine check --strict; never upl
 
 This writes `dist/fcracker-<version>.tar.gz` and `dist/fcracker-<version>-py3-none-any.whl`. The wheel
 contains the `fcracker` package, the runner and a copy of `environments/` (as `fcracker/_environments`),
-so an installed service knows the same environments the templates were built from: rebuild the package
-after changing pins. The sdist adds `tests/`; Lima, E2B Embed, scripts and openspec stay in the repo.
+so an installed service knows the same environments (`pyproject.toml` + `uv.lock`) the templates were built
+from: rebuild the package
+after re-locking. The sdist adds `tests/`; Lima, E2B Embed, scripts and openspec stay in the repo.
 `dist/` is git-ignored. Run the installed service with `uvicorn fcracker.main:app` and the E2B
 settings from `.e2b/sdk.env` in its environment.
 
